@@ -1,13 +1,10 @@
 package ru.laker.entity;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.constraints.Email;
@@ -18,7 +15,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
-import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -27,26 +23,29 @@ import java.util.UUID;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @Entity
-@Table(name = "users", uniqueConstraints = {
+@Table(name = "customers", uniqueConstraints = {
         @UniqueConstraint(columnNames = "email")
 })
-public class User {
+public class Customer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "user_id", nullable = false, updatable = false)
-    private UUID userId;
+    @Column(name = "customer_id", nullable = false, updatable = false)
+    private UUID customerId;
 
-    @Column(name = "username", nullable = false)
-    @NotBlank(message = "Имя не может быть пустым")
-    private String username;
+    @NotBlank(message = "Имя обязательно")
+    @Column(name = "first_name", nullable = false)
+    private String firstName;
 
+    @NotBlank(message = "Фамилия обязательна")
+    @Column(name = "last_name", nullable = false)
+    private String lastName;
+
+    @Email(message = "Неверный формат email")
+    @NotBlank(message = "Email обязателен")
     @Column(name = "email", nullable = false, unique = true)
-    @Email(message = "Неправильный формат email")
-    @NotBlank(message = "Email не может быть пустым")
     private String email;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @ToString.Exclude
-    private List<Order> orders;
+    @Column(name = "contact_number")
+    private String contactNumber;
 }
