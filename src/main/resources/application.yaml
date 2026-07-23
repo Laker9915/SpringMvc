@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/spring-data-projection
+    url: jdbc:postgresql://localhost:5432/spring-data-projection-security
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
@@ -16,6 +16,8 @@ spring:
     enabled: true
     change-log: classpath:/db/changelog/changelog-master.xml
 
+jwt:
+  secret: "myrandomsecretstringgnirtstercesmodnarymmyrandomsecretstringgnirtstercesmodnarym"
 
 server:
   port: 8083

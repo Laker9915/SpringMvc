@@ -3,11 +3,13 @@ package ru.laker.util.handler;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import ru.laker.util.exception.DepartmentNotFoundException;
 import ru.laker.util.exception.EmployeeNotFoundException;
+import ru.laker.util.exception.LockedAccountException;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -15,6 +17,16 @@ import java.util.Map;
 @RestControllerAdvice
 @Slf4j
 public class ControllerExceptionHandler {
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<Object> handleBadCredentialsException(final BadCredentialsException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.UNAUTHORIZED);
+    }
+
+    @ExceptionHandler(LockedAccountException.class)
+    public ResponseEntity<Object> handleLockedAccountException(final LockedAccountException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.FORBIDDEN);
+    }
 
     @ExceptionHandler(EmployeeNotFoundException.class)
     public ResponseEntity<Object> handleEmployeeNotFoundException(final EmployeeNotFoundException ex) {
