@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-5.0.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1784749419405-1" author="AArif (generated)">
+        <createTable tableName="clients">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_clients"/>
+            </column>
+            <column name="username" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="password" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="failed_login_attempts" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_account_non_locked" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1784749419405-2" author="AArif (generated)">
+        <createTable tableName="departments">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_departments"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1784749419405-3" author="AArif (generated)">
+        <createTable tableName="employees">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_employees"/>
+            </column>
+            <column name="first_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="position" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="salary" type="DOUBLE"/>
+            <column name="department_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1784749419405-4" author="AArif (generated)">
+        <addUniqueConstraint columnNames="username" constraintName="uc_clients_username" tableName="clients"/>
+    </changeSet>
+    <changeSet id="1784749419405-5" author="AArif (generated)">
+        <addUniqueConstraint columnNames="name" constraintName="uc_departments_name" tableName="departments"/>
+    </changeSet>
+    <changeSet id="1784749419405-6" author="AArif (generated)">
+        <addForeignKeyConstraint baseColumnNames="department_id" baseTableName="employees"
+                                 constraintName="FK_EMPLOYEES_ON_DEPARTMENT" referencedColumnNames="id"
+                                 referencedTableName="departments"/>
+    </changeSet>
+
+</databaseChangeLog>
